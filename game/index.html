@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Banner — a turn-based tactics game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark">⚑</span>
+      <div>
+        <h1>Emberfall Banner</h1>
+        <p id="mission-line">Turn-based tactics · five banners against the ash</p>
+      </div>
+    </div>
+    <div id="turn-banner" aria-live="polite"></div>
+    <div id="top-actions">
+      <button id="btn-help" type="button" title="How to play (H)">How to play</button>
+      <button id="btn-sound" type="button" title="Toggle sound (M)">Sound on</button>
+      <button id="btn-restart" type="button" title="Restart mission (R)">Restart</button>
+    </div>
+  </header>
+
+  <section id="ribbon-wrap" aria-label="Turn order">
+    <span id="ribbon-label">Turn order</span>
+    <div id="ribbon"></div>
+  </section>
+
+  <main id="stage">
+    <div id="board-wrap">
+      <canvas id="board" width="864" height="648"></canvas>
+      <div id="phase-flash" hidden></div>
+      <div id="overlay" hidden></div>
+    </div>
+
+    <aside id="side">
+      <section id="unit-card" class="panel"></section>
+      <section id="forecast" class="panel" hidden></section>
+      <section id="actions" class="panel"></section>
+      <section id="log-panel" class="panel">
+        <h2>Battle log</h2>
+        <ol id="log"></ol>
+      </section>
+      <p id="hint">Click a highlighted tile to move. Click a red-ringed foe to preview the strike, then confirm. Keys: <b>Space</b> end unit turn · <b>Esc</b> cancel · <b>H</b> help.</p>
+    </aside>
+  </main>
+
+  <footer id="foot">
+    <span>Forest and fort give cover · hills extend archer and mage range · riders hit harder after a long charge</span>
+    <span id="seed-line"></span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
